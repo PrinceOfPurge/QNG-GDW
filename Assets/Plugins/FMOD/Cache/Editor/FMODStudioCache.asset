@@ -42,10 +42,10 @@ MonoBehaviour:
   Path: FMOD/Awakened/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639313896654710659
+  lastModified: 639316497074955336
   FileSizes:
   - Name: Desktop
-    Value: 640288
+    Value: 624224
   Exists: 1
 --- !u!114 &-8291745357692589752
 MonoBehaviour:
@@ -116,7 +116,7 @@ MonoBehaviour:
   Path: FMOD/Awakened/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639313896654588770
+  lastModified: 639313147870399328
   FileSizes:
   - Name: Desktop
     Value: 4397376
@@ -384,7 +384,7 @@ MonoBehaviour:
   - {fileID: -8124382026942744437}
   StringsBanks:
   - {fileID: 2931301845318078087}
-  cacheTime: 639313896654710659
+  cacheTime: 639316497074955336
   cacheVersion: 131635
 --- !u!114 &1496252169250204024
 MonoBehaviour:
@@ -405,8 +405,8 @@ MonoBehaviour:
     Data3: 1477116289
     Data4: -940936692
   Banks:
-  - {fileID: -8124382026942744437}
   - {fileID: 3836384672801691522}
+  - {fileID: -8124382026942744437}
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
@@ -510,7 +510,7 @@ MonoBehaviour:
   Path: FMOD/Awakened/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639313896654588770
+  lastModified: 639313147870409336
   FileSizes:
   - Name: Desktop
     Value: 2014
@@ -611,7 +611,7 @@ MonoBehaviour:
   Path: FMOD/Awakened/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639313896654710659
+  lastModified: 639313147870672602
   FileSizes:
   - Name: Desktop
     Value: 4396416
@@ -770,8 +770,8 @@ MonoBehaviour:
     Data3: 129937846
     Data4: 1890204195
   Banks:
-  - {fileID: -8124382026942744437}
   - {fileID: 3836384672801691522}
+  - {fileID: -8124382026942744437}
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
@@ -848,7 +848,7 @@ MonoBehaviour:
   Path: FMOD/Awakened/Build/Desktop/Ambience.bank
   Name: Ambience
   StudioPath: bank:/Ambience
-  lastModified: 639268731993508623
+  lastModified: 639295823504469523
   FileSizes:
   - Name: Desktop
     Value: 642976

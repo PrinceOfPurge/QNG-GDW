@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using FMODUnity;
 using FMOD.Studio;
 
@@ -27,11 +28,14 @@ public class AudioManager : MonoBehaviour
     private EventInstance musicEventInstance;
     public EventInstance valleyMusicInstance;
 
+    private FMOD.GUID currentMusicGuid;
+    private FMOD.GUID currentAmbienceGuid;
+    private int lastSceneBuildIndex = -1;
+
     public static AudioManager instance { get; private set; }
 
     private void Awake()
     {
-        // Singleton pattern: Prevent duplicate AudioManagers when loading new scenes
         if (instance != null && instance != this)
         {
             Destroy(gameObject);
@@ -41,7 +45,6 @@ public class AudioManager : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
 
-        // Load saved volume preferences (defaults to 1.0 if not set yet)
         masterVolume = PlayerPrefs.GetFloat("MasterVolume", 1f);
         musicVolume = PlayerPrefs.GetFloat("MusicVolume", 1f);
         ambienceVolume = PlayerPrefs.GetFloat("AmbienceVolume", 1f);
@@ -56,18 +59,47 @@ public class AudioManager : MonoBehaviour
         sfxBus = RuntimeManager.GetBus("bus:/SFX");
     }
 
-    private void Start()
+    private void OnEnable()
     {
-        InitializeAmbience(FMODEvents.instance.ambience);
-        InitializeMusic(FMODEvents.instance.music);
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (masterBus.isValid()) masterBus.setPaused(false);
+        if (sfxBus.isValid()) sfxBus.setPaused(false);
+
+        if (FMODEvents.instance == null) return;
+
+        bool changedScene = (lastSceneBuildIndex != -1 && lastSceneBuildIndex != scene.buildIndex);
+        lastSceneBuildIndex = scene.buildIndex;
+
+        // Swap music if transitioning to a different scene OR if the music EventReference changed
+        if (changedScene || FMODEvents.instance.music.Guid != currentMusicGuid)
+        {
+            StopMusic();
+            InitializeMusic(FMODEvents.instance.music);
+        }
+
+        // Swap ambience if transitioning to a different scene OR if the ambience EventReference changed
+        if (changedScene || FMODEvents.instance.ambience.Guid != currentAmbienceGuid)
+        {
+            StopAmbience();
+            InitializeAmbience(FMODEvents.instance.ambience);
+        }
     }
 
     private void Update()
     {
-        masterBus.setVolume(masterVolume);
-        musicBus.setVolume(musicVolume);
-        ambienceBus.setVolume(ambienceVolume);
-        sfxBus.setVolume(SFXVolume);
+        if (masterBus.isValid()) masterBus.setVolume(masterVolume);
+        if (musicBus.isValid()) musicBus.setVolume(musicVolume);
+        if (ambienceBus.isValid()) ambienceBus.setVolume(ambienceVolume);
+        if (sfxBus.isValid()) sfxBus.setVolume(SFXVolume);
     }
 
     public void SaveVolumeSettings()
@@ -81,29 +113,66 @@ public class AudioManager : MonoBehaviour
 
     private void InitializeAmbience(EventReference ambienceEventReference)
     {
+        if (ambienceEventReference.IsNull)
+        {
+            currentAmbienceGuid = default;
+            return;
+        }
+
+        currentAmbienceGuid = ambienceEventReference.Guid;
         ambienceEventInstance = CreateInstance(ambienceEventReference);
         ambienceEventInstance.start();
     }
 
+    private void StopAmbience()
+    {
+        if (ambienceEventInstance.isValid())
+        {
+            ambienceEventInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            ambienceEventInstance.release();
+        }
+        currentAmbienceGuid = default;
+    }
+
     private void InitializeMusic(EventReference musicEventReference)
     {
+        if (musicEventReference.IsNull)
+        {
+            currentMusicGuid = default;
+            return;
+        }
+
+        currentMusicGuid = musicEventReference.Guid;
         musicEventInstance = CreateInstance(musicEventReference);
         musicEventInstance.start();
     }
 
-    public void SetAmbienceParameter(string ParameterName, float ParameterValue)
+    private void StopMusic()
     {
-        ambienceEventInstance.setParameterByName(ParameterName, ParameterValue);
+        if (musicEventInstance.isValid())
+        {
+            musicEventInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            musicEventInstance.release();
+        }
+        currentMusicGuid = default;
     }
 
-    /*public void SetMusicArea(MusicArea area)
+    public void SetAmbienceParameter(string ParameterName, float ParameterValue)
     {
-        musicEventInstance.setParameterByName("area", (float) area);
+        if (ambienceEventInstance.isValid())
+        {
+            ambienceEventInstance.setParameterByName(ParameterName, ParameterValue);
+        }
     }
-    */
 
     public void PlayOneShot(EventReference sound, Vector3 worldPos)
     {
+        if (sound.IsNull)
+        {
+            Debug.LogWarning("Attempted to play a null FMOD EventReference!");
+            return;
+        }
+
         RuntimeManager.PlayOneShot(sound, worldPos);
     }
 
@@ -124,6 +193,7 @@ public class AudioManager : MonoBehaviour
 
     public void PlayValleyMusic(EventReference reference)
     {
+        if (reference.IsNull) return;
         valleyMusicInstance = CreateInstance(reference);
         valleyMusicInstance.start();
     }
@@ -141,19 +211,24 @@ public class AudioManager : MonoBehaviour
     {
         foreach (EventInstance eventInstance in eventInstances)
         {
-            eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-            eventInstance.release();
+            if (eventInstance.isValid())
+            {
+                eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+                eventInstance.release();
+            }
         }
 
         foreach (StudioEventEmitter emitter in eventEmitters)
         {
-            emitter.Stop();
+            if (emitter != null)
+            {
+                emitter.Stop();
+            }
         }
     }
 
     private void OnDestroy()
     {
-        // Only trigger cleanup when the main persisting instance is actually destroyed
         if (instance == this)
         {
             CleanUp();

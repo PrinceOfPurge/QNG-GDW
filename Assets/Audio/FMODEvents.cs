@@ -5,7 +5,6 @@ using FMODUnity;
 
 public class FMODEvents : MonoBehaviour
 {
-    
     [field: Header("Ambience")]
     [field: SerializeField] public EventReference ambience { get; private set; }
     
@@ -28,21 +27,44 @@ public class FMODEvents : MonoBehaviour
     [field: SerializeField] public EventReference DoorOpen { get; private set; }
     [field: SerializeField] public EventReference DoorClose { get; private set; }
     
-    
     [Header("Narrative Dialogue")]
     public FMODUnity.EventReference[] narrativeLines;
-
-    
 
     public static FMODEvents instance { get; private set; }
 
     private void Awake()
     {
-        if (instance != null)
+        if (instance != null && instance != this)
         {
-            Debug.LogError("More than one AudioManager in scene.");
+            // Transfer any scene-specific FMOD events assigned in the newly loaded scene
+            instance.MergeFrom(this);
+            Destroy(gameObject);
+            return;
         }
+
         instance = this;
+        DontDestroyOnLoad(gameObject);
     }
-    
+
+    public void MergeFrom(FMODEvents incoming)
+    {
+        if (!incoming.ambience.IsNull) ambience = incoming.ambience;
+        if (!incoming.music.IsNull) music = incoming.music;
+
+        if (!incoming.SeatSwitch.IsNull) SeatSwitch = incoming.SeatSwitch;
+        if (!incoming.Shoot.IsNull) Shoot = incoming.Shoot;
+        if (!incoming.dryFire.IsNull) dryFire = incoming.dryFire;
+        if (!incoming.Reload.IsNull) Reload = incoming.Reload;
+
+        if (!incoming.ScornGrowl.IsNull) ScornGrowl = incoming.ScornGrowl;
+        if (!incoming.Headshot.IsNull) Headshot = incoming.Headshot;
+        if (!incoming.Bodyshot.IsNull) Bodyshot = incoming.Bodyshot;
+        if (!incoming.TruckHit.IsNull) TruckHit = incoming.TruckHit;
+
+        if (!incoming.DoorOpen.IsNull) DoorOpen = incoming.DoorOpen;
+        if (!incoming.DoorClose.IsNull) DoorClose = incoming.DoorClose;
+
+        if (incoming.narrativeLines != null && incoming.narrativeLines.Length > 0)
+            narrativeLines = incoming.narrativeLines;
+    }
 }

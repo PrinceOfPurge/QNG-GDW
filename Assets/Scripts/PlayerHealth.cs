@@ -7,10 +7,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 {
     [Header("References")]
     [SerializeField] private PlayerLook playerLook;
-    [SerializeField] private Image healthBarFill;                   // Drag your filled health bar Image here
-    [SerializeField] private RawImage bloodSplatter;                // Drag your blood splatter RawImage here
-    [SerializeField] private GameObject deathScreen;                // Drag your DeathScreen GameObject here
+    [SerializeField] private Image healthBarFill;                     // Drag your filled health bar Image here
+    [SerializeField] private RawImage bloodSplatter;                  // Drag your blood splatter RawImage here
+    [SerializeField] private GameObject deathScreen;                  // Old DeathScreen (auto-hidden)
     [SerializeField] private PlayerPortraitAnimator portraitAnimator; // Drag your PlayerPortraitAnimator here
+    [SerializeField] private DiegeticConsoleController consoleController; // Drag your GameManager with DiegeticConsoleController here
 
     [Header("Health Settings")]
     [SerializeField] private float maxHealth = 100f;
@@ -110,17 +111,21 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         if (deathScreen != null)
         {
-            deathScreen.SetActive(true);
+            deathScreen.SetActive(false);
         }
 
-        if (playerLook != null)
-            playerLook.LockLook();
-
-        // Pause the game
-        Time.timeScale = 0f;
-
-        // Show mouse cursor
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        // Hand off camera pan, cursor unlock, and diegetic UI to DiegeticConsoleController
+        if (consoleController != null)
+        {
+            consoleController.TriggerGameOver();
+        }
+        else
+        {
+            // Fallback in case consoleController is not assigned in the Inspector
+            if (playerLook != null) playerLook.LockLook();
+            Time.timeScale = 0f;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
     }
 }

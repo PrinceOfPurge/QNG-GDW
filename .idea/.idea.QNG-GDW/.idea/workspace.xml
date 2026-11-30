@@ -6,9 +6,31 @@
   <component name="ChangeListManager">
     <list default="true" id="c71e8065-9e1e-411c-be29-80b3034969a6" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.QNG-GDW/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.QNG-GDW/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Audio/AudioManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Audio/AudioManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Audio/FMODEvents.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Audio/FMODEvents.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PlayerPortraitAnimator.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PlayerPortraitAnimator.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Plugins/FMOD/Cache/Editor/FMODStudioCache.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Plugins/FMOD/Cache/Editor/FMODStudioCache.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Prototype.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Prototype.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Omid/MainMenu/IntroSequenceController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Omid/MainMenu/IntroSequenceController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerHealth.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerHealth.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerLook.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerLook.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerShoot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerShoot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Zombie.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Zombie.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Shaders/Fog.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Shaders/Fog.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Shaders/Shader/BloodSpatter.shadergraph" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Shaders/Shader/BloodSpatter.shadergraph" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/UI/WesternBangBang-Regular SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/WesternBangBang-Regular SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMOD/Awakened/.cache/buildrecords/Desktop/SFX.br" beforeDir="false" afterPath="$PROJECT_DIR$/FMOD/Awakened/.cache/buildrecords/Desktop/SFX.br" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMOD/Awakened/.cache/{2134ec14-d0de-4319-aba6-2e820afcdbc5}.pdc" beforeDir="false" afterPath="$PROJECT_DIR$/FMOD/Awakened/.cache/{2134ec14-d0de-4319-aba6-2e820afcdbc5}.pdc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMOD/Awakened/.cache/{41bc5624-2a9d-4415-8b16-2abe9f88b1b9}.pdc" beforeDir="false" afterPath="$PROJECT_DIR$/FMOD/Awakened/.cache/{41bc5624-2a9d-4415-8b16-2abe9f88b1b9}.pdc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMOD/Awakened/.cache/{4b89597a-68d3-439b-89ee-55285d401b38}.pdc" beforeDir="false" afterPath="$PROJECT_DIR$/FMOD/Awakened/.cache/{4b89597a-68d3-439b-89ee-55285d401b38}.pdc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMOD/Awakened/.cache/{69fb4fdd-af2c-49ef-bd5f-a43682405955}.pdc" beforeDir="false" afterPath="$PROJECT_DIR$/FMOD/Awakened/.cache/{69fb4fdd-af2c-49ef-bd5f-a43682405955}.pdc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMOD/Awakened/Build/Desktop/SFX.bank" beforeDir="false" afterPath="$PROJECT_DIR$/FMOD/Awakened/Build/Desktop/SFX.bank" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMOD/Awakened/Metadata/Event/{253745c2-6d7d-43fa-8977-118bb3e83b85}.xml" beforeDir="false" afterPath="$PROJECT_DIR$/FMOD/Awakened/Metadata/Event/{253745c2-6d7d-43fa-8977-118bb3e83b85}.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMOD/Awakened/Metadata/Event/{8af948d1-49ad-4bf7-b509-953742321061}.xml" beforeDir="false" afterPath="$PROJECT_DIR$/FMOD/Awakened/Metadata/Event/{8af948d1-49ad-4bf7-b509-953742321061}.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMOD/Awakened/Metadata/Event/{c8cd114d-cdc2-4814-8003-48cd2b5f653d}.xml" beforeDir="false" afterPath="$PROJECT_DIR$/FMOD/Awakened/Metadata/Event/{c8cd114d-cdc2-4814-8003-48cd2b5f653d}.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMOD/Awakened/Metadata/Event/{fecb595d-bfbb-4ec5-8da4-67ffc22f25c6}.xml" beforeDir="false" afterPath="$PROJECT_DIR$/FMOD/Awakened/Metadata/Event/{fecb595d-bfbb-4ec5-8da4-67ffc22f25c6}.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/GraphicsSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/GraphicsSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,6 +67,14 @@
   }
 }</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
+    <configuration name="Standalone Player" type="RunUnityExe" factoryName="Unity Executable">
+      <option name="EXE_PATH" value="$PROJECT_DIR$/../AwakenedBuild\QNG-GDW.exe" />
+      <option name="PROGRAM_PARAMETERS" value="" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\3dsom\Desktop\AwakenedBuild" />
+      <option name="PASS_PARENT_ENVS" value="1" />
+      <option name="USE_EXTERNAL_CONSOLE" value="0" />
+      <method v="2" />
+    </configuration>
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\2022.3.62f2\Editor\Unity.exe" />
       <option name="PROGRAM_PARAMETERS" value="-projectPath C:\Users\3dsom\Desktop\QNG-GDW -debugCodeOptimization" />
@@ -110,6 +140,7 @@
       <workItem from="1795197033719" duration="2082000" />
       <workItem from="1795725008683" duration="5810000" />
       <workItem from="1795751229315" duration="2548000" />
+      <workItem from="1796056337736" duration="7598000" />
     </task>
     <servers />
   </component>

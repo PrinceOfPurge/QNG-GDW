@@ -13,10 +13,16 @@ public class PlayerShoot : MonoBehaviour
     [SerializeField] private TMP_Text reserveAmmoText;  // Displays remaining reserve ammo
     [SerializeField] private Animator playerAnimator;
 
+    [Header("Ammo Drop")]
+    [SerializeField] private GameObject ammoBoxPrefab;
+    [Range(0f, 1f)]
+    [SerializeField] private float ammoDropChance = 0.5f; // 50% chance to drop ammo on headshot
+
     [Header("Crosshair & Reload Prompt")]
     [SerializeField] private Image crosshairImage;
     [SerializeField] private TMP_Text reloadPromptText; // Drag a center-screen TMP_Text (e.g. "RELOAD") here
     [SerializeField] private string reloadMessage = "RELOAD";
+    [SerializeField] private string reloadingMessage = "RELOADING...";
     [SerializeField] private string outOfAmmoMessage = "NO AMMO";
     [SerializeField] private Color defaultCrosshairColor = Color.white;
     [SerializeField] private Color enemyCrosshairColor = Color.red;
@@ -107,7 +113,7 @@ public class PlayerShoot : MonoBehaviour
         if (playerCamera == null)
             return;
 
-        // Show RELOAD / NO AMMO text instead of crosshair when magazine is empty or reloading
+        // Show RELOADING... / RELOAD / NO AMMO text instead of crosshair when magazine is empty or reloading
         bool showReloadText = currentMagAmmo <= 0 || isReloading;
 
         if (reloadPromptText != null)
@@ -115,7 +121,18 @@ public class PlayerShoot : MonoBehaviour
             reloadPromptText.gameObject.SetActive(showReloadText);
             if (showReloadText)
             {
-                reloadPromptText.text = (currentAmmo <= 0 && !isReloading) ? outOfAmmoMessage : reloadMessage;
+                if (isReloading)
+                {
+                    reloadPromptText.text = reloadingMessage;
+                }
+                else if (currentAmmo <= 0)
+                {
+                    reloadPromptText.text = outOfAmmoMessage;
+                }
+                else
+                {
+                    reloadPromptText.text = reloadMessage;
+                }
             }
         }
 
@@ -331,6 +348,12 @@ public class PlayerShoot : MonoBehaviour
                     }
                 }
 
+                // 50% chance to spawn flying ammo box reward on headshot
+                if (isHeadshot && ammoBoxPrefab != null && Random.value <= ammoDropChance)
+                {
+                    Instantiate(ammoBoxPrefab, hit.point, ammoBoxPrefab.transform.rotation);
+                }
+
                 // Spawn headshot chunk/volumetric VFX or standard body blood VFX
                 if (isHeadshot && headshotChunkVfxPrefab != null)
                 {
@@ -351,7 +374,7 @@ public class PlayerShoot : MonoBehaviour
                     Destroy(vfx, vfxLifetime);
                 }
 
-                zombie.TakeDamageWithForce(finalDamage, ray.direction * knockbackForce, hit.point);
+                zombie.TakeDamageWithForce(finalDamage, ray.direction * knockbackForce, hit.point, isHeadshot);
                 break; // Stop raycast so bullet doesn't hit multiple bones behind it
             }
 
@@ -373,5 +396,11 @@ public class PlayerShoot : MonoBehaviour
         {
             muzzleFlash.Play(); // Plays the muzzle flash
         }
+    }
+
+    public void AddReserveAmmo(int amount)
+    {
+        currentAmmo += amount;
+        UpdateAmmoUI();
     }
 }

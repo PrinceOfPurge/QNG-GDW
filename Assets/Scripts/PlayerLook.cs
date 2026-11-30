@@ -52,6 +52,11 @@ public class PlayerLook : MonoBehaviour
         canLook = false;
     }
 
+    public void UnlockLook()
+    {
+        canLook = true;
+    }
+
     private void Look()
     {
         Vector2 lookInput = controls.Player.Look.ReadValue<Vector2>();

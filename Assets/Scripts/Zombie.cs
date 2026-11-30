@@ -7,6 +7,10 @@ public class Zombie : MonoBehaviour, IDamageable
     [SerializeField] private float health = 25f;
     [SerializeField] private float despawnDelay = 5f;
 
+    [Header("Headshot Dismemberment")]
+    [Tooltip("Drag the zombie's head bone (e.g. DEF_Head or CTL_Head) here")]
+    [SerializeField] private Transform headBone;
+
     private Rigidbody[] ragdollBodies;
     private Collider[] ragdollColliders;
     private bool isDead = false;
@@ -16,29 +20,48 @@ public class Zombie : MonoBehaviour, IDamageable
         ragdollBodies = GetComponentsInChildren<Rigidbody>();
         ragdollColliders = GetComponentsInChildren<Collider>();
 
+        // Auto-find the head bone if not manually assigned in the Inspector
+        if (headBone == null)
+        {
+            foreach (Transform child in GetComponentsInChildren<Transform>())
+            {
+                if (child != transform && child.name.ToLower().Contains("head"))
+                {
+                    headBone = child;
+                    break;
+                }
+            }
+        }
+
         // Keep ragdoll off while walking
         SetRagdollState(false);
     }
 
     public void TakeDamage(float damage)
     {
-        TakeDamageWithForce(damage, Vector3.zero, transform.position);
+        TakeDamageWithForce(damage, Vector3.zero, transform.position, false);
     }
 
-    public void TakeDamageWithForce(float damage, Vector3 hitForce, Vector3 hitPoint)
+    public void TakeDamageWithForce(float damage, Vector3 hitForce, Vector3 hitPoint, bool isHeadshot = false)
     {
         if (isDead) return;
 
         health -= damage;
         if (health <= 0f)
         {
-            Die(hitForce, hitPoint);
+            Die(hitForce, hitPoint, isHeadshot);
         }
     }
 
-    private void Die(Vector3 hitForce, Vector3 hitPoint)
+    private void Die(Vector3 hitForce, Vector3 hitPoint, bool isHeadshot)
     {
         isDead = true;
+
+        // Hide the zombie's head on a fatal headshot
+        if (isHeadshot && headBone != null)
+        {
+            headBone.localScale = Vector3.zero;
+        }
 
         EnemyMovement movement = GetComponent<EnemyMovement>();
         if (movement != null) movement.enabled = false;

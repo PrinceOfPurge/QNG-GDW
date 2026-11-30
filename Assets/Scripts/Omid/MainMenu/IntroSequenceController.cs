@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Cinemachine;
 using TMPro;
 using System.Collections;
 using FMODUnity;
+using FMOD.Studio;
 
 public class IntroSequenceController : MonoBehaviour
 {
@@ -30,16 +32,19 @@ public class IntroSequenceController : MonoBehaviour
     [SerializeField] private ZombieJumpScare zombieJumpScare;
     [SerializeField] private float delayBeforeJumpScare = 1.0f;
 
-    [Header("UI Subtitles Setup")]
+    [Header("UI Subtitles & Skip Prompt")]
     [SerializeField] private TextMeshProUGUI subtitleTextUI;
     [SerializeField] private CanvasGroup subtitleCanvasGroup;
+    [SerializeField] private GameObject skipPromptUI; // Drag your "Press Q to Skip" UI parent object here
     [SerializeField] private float textFadeSpeed = 4.0f;
 
     [Header("Walkie-Talkie Dialogue Sequence")]
     [SerializeField] private DialogueLine[] dialogueLines;
 
     private bool sequenceStarted = false;
+    private bool sequenceSkipped = false;
     private Coroutine introCoroutine;
+    private EventInstance currentDialogueInstance;
 
     private void Start()
     {
@@ -52,6 +57,12 @@ public class IntroSequenceController : MonoBehaviour
             subtitleCanvasGroup.alpha = 0f;
         }
 
+        // Hide the "Press Q to Skip" prompt while sitting at the main menu console
+        if (skipPromptUI != null)
+        {
+            skipPromptUI.SetActive(false);
+        }
+
         if (dialogueLines == null || dialogueLines.Length == 0)
         {
             SetupDefaultScript();
@@ -60,29 +71,12 @@ public class IntroSequenceController : MonoBehaviour
 
     private void Update()
     {
-        // DEBUG HOTKEY: Press 'J' in Play Mode to force the jump scare immediately
-        if (Input.GetKeyDown(KeyCode.J))
+        // Only allow pressing 'Q' to skip once the intro narrative has actually started
+        if (sequenceStarted && !sequenceSkipped)
         {
-            Debug.Log("[DEBUG] 'J' pressed: Skipping dialogue to trigger Jump Scare!");
-            
-            if (introCoroutine != null)
+            if (Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame)
             {
-                StopCoroutine(introCoroutine);
-            }
-
-            // Ensure cameras and environment are moving
-            if (consoleCam != null) consoleCam.Priority = 5;
-            if (roadOverviewCam != null) roadOverviewCam.Priority = 30;
-            if (treeSpawner != null) treeSpawner.StartSpawningTrees();
-            if (subtitleCanvasGroup != null) subtitleCanvasGroup.alpha = 0f;
-
-            if (zombieJumpScare != null)
-            {
-                zombieJumpScare.TriggerJumpScare();
-            }
-            else
-            {
-                Debug.LogError("ZombieJumpScare component is NOT assigned in the Inspector!");
+                SkipIntroToJumpScare();
             }
         }
     }
@@ -91,8 +85,54 @@ public class IntroSequenceController : MonoBehaviour
     {
         if (sequenceStarted) return;
         sequenceStarted = true;
+        sequenceSkipped = false;
+
+        if (skipPromptUI != null)
+        {
+            skipPromptUI.SetActive(true);
+        }
 
         introCoroutine = StartCoroutine(PlayIntroSequence());
+    }
+
+    public void SkipIntroToJumpScare()
+    {
+        if (sequenceSkipped) return;
+        sequenceSkipped = true;
+
+        if (introCoroutine != null)
+        {
+            StopCoroutine(introCoroutine);
+        }
+
+        // Stop any currently speaking FMOD dialogue line immediately
+        StopCurrentDialogueAudio();
+
+        // Hide skip prompt and subtitles
+        if (skipPromptUI != null)
+        {
+            skipPromptUI.SetActive(false);
+        }
+
+        if (subtitleCanvasGroup != null)
+        {
+            subtitleCanvasGroup.alpha = 0f;
+        }
+
+        // Ensure cameras and environment are active for the jump scare
+        if (consoleCam != null) consoleCam.Priority = 5;
+        if (signGlanceCam != null) signGlanceCam.Priority = 5;
+        if (roadOverviewCam != null) roadOverviewCam.Priority = 30;
+        if (treeSpawner != null) treeSpawner.StartSpawningTrees();
+
+        if (zombieJumpScare != null)
+        {
+            zombieJumpScare.TriggerJumpScare();
+        }
+        else
+        {
+            Debug.LogError("ZombieJumpScare component is NOT assigned in the Inspector!");
+        }
     }
 
     private IEnumerator PlayIntroSequence()
@@ -129,6 +169,13 @@ public class IntroSequenceController : MonoBehaviour
             yield return new WaitForSeconds(line.delayBeforeNext);
         }
 
+        // Hide skip prompt once narrative finishes naturally
+        sequenceSkipped = true;
+        if (skipPromptUI != null)
+        {
+            skipPromptUI.SetActive(false);
+        }
+
         yield return new WaitForSeconds(delayBeforeJumpScare);
 
         if (zombieJumpScare != null)
@@ -139,9 +186,22 @@ public class IntroSequenceController : MonoBehaviour
 
     private void PlayDialogueAudio(EventReference eventRef)
     {
+        StopCurrentDialogueAudio();
+
         if (!eventRef.IsNull)
         {
-            RuntimeManager.PlayOneShot(eventRef);
+            currentDialogueInstance = RuntimeManager.CreateInstance(eventRef);
+            currentDialogueInstance.start();
+            currentDialogueInstance.release();
+        }
+    }
+
+    private void StopCurrentDialogueAudio()
+    {
+        if (currentDialogueInstance.isValid())
+        {
+            currentDialogueInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            currentDialogueInstance.release();
         }
     }
 
@@ -154,6 +214,11 @@ public class IntroSequenceController : MonoBehaviour
             subtitleCanvasGroup.alpha = Mathf.MoveTowards(subtitleCanvasGroup.alpha, targetAlpha, Time.deltaTime * textFadeSpeed);
             yield return null;
         }
+    }
+
+    private void OnDestroy()
+    {
+        StopCurrentDialogueAudio();
     }
 
     private void SetupDefaultScript()
