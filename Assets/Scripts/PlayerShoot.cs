@@ -4,7 +4,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerShoot : MonoBehaviour
+
+public class PlayerShoot : Subject
 {
     public PlayerShoot _playershoot;
     InputInvoker _inputInvoker;

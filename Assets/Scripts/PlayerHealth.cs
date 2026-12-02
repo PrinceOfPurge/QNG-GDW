@@ -2,9 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerHealth : MonoBehaviour, IDamageable
+public class PlayerHealth : Subject, IDamageable
 {
-    [SerializeField] private float health = 100f;
+
+    [SerializeField] 
+    private float MaxHealth = 100;
+    private float health;
+
+
+    private void Start()
+    {
+        health = MaxHealth;
+    }
 
     public void TakeDamage(float damage)
     {
@@ -13,6 +22,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         {
             Die();
         }
+
+
+        NotifyObserver(PlayerEvents.tookDamage, health, MaxHealth);
     }
 
     private void Die()
