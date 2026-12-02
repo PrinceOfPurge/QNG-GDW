@@ -104,7 +104,7 @@ public class PlayerShoot : Subject
         if (currentMagAmmo <= 0)
             return;
 
-        Debug.Log("Shoot");
+        //Debug.Log("Shoot");
         nextTimeToFire = Time.time + fireRate;
         currentMagAmmo--;
 
@@ -114,7 +114,7 @@ public class PlayerShoot : Subject
         System.Array.Sort(hits, (hit1, hit2) => hit1.distance.CompareTo(hit2.distance));
         foreach (RaycastHit hit in hits)
         {
-            Debug.Log("Shot hit: " + hit.collider.name);
+            //Debug.Log("Shot hit: " + hit.collider.name);
             IDamageable damageable = hit.collider.GetComponent<IDamageable>();
             if (damageable != null)
             {

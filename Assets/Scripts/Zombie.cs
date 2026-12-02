@@ -7,6 +7,6 @@ public class Zombie : BaseEnemy
 
     public override void attack()
     {
-        Debug.Log("zombie attacks");
+        //Debug.Log("zombie attacks");
     }
 }

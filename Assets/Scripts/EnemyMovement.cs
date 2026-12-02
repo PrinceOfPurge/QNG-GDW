@@ -72,7 +72,7 @@ public class EnemyMovement : MonoBehaviour
 
         nextAttackTime = Time.time + attackCooldown;
 
-        Debug.Log(gameObject.name + ". Damage delt: " + attackDamage);
+        //Debug.Log(gameObject.name + ". Damage delt: " + attackDamage);
         player.GetComponent<IDamageable>().TakeDamage(attackDamage);
     }
 

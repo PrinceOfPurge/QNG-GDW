@@ -14,6 +14,7 @@ public class PlayerHealth : Subject, IDamageable
     {
         health = MaxHealth;
     }
+    public event System.Action<float, float> OnHealthChanged;
 
     public void TakeDamage(float damage)
     {
@@ -25,10 +26,12 @@ public class PlayerHealth : Subject, IDamageable
 
 
         NotifyObserver(PlayerEvents.tookDamage, health, MaxHealth);
+        OnHealthChanged?.Invoke(health, MaxHealth);
     }
 
     private void Die()
     {
-        Debug.Log("Player Dead!");
+        //Debug.Log("Player Dead!");
     }
+
 }
