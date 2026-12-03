@@ -13,7 +13,10 @@ Christopher Shin (100974007):
       
   
   Observer:
-
+  
+  <img width="677" height="419" alt="image" src="https://github.com/user-attachments/assets/c867a3da-196a-4b48-b230-f858bdd1a273" />
+  
+  For observers and state, I wanted to do the observers part of the requirement because I could see many things that can benefit from it. One of them is what I implemented, which is a UI or HUD update that changes when an action is done. This is done by creating an interface for Observers that just has the method OnNotify, which would receive notifications from the subject. The subject is an abstract class that holds a List of observers and methods to add observers, remove observers and to notify all observers. I also made it so notifying the observers passes some values to provide more information, which was important for the UI. I also made an enum class that holds player actions, which are passed into the notify observers method; this is to differentiate what the player will do. This benefits the game as it decouples the relationship between the receiver and the senders, so there are fewer errors and dependencies.
 
 
 
