@@ -1290,7 +1290,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 25
   maxHealth: 100
-  timeToSelfDestruct: 3
 --- !u!136 &639555402
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1331,6 +1330,7 @@ MonoBehaviour:
   attackRange: 5.5
   attackDamage: 10
   attackCooldown: 2
+  targetMoveThreshold: 0.5
 --- !u!1 &645274668
 GameObject:
   m_ObjectHideFlags: 0
@@ -1341,6 +1341,7 @@ GameObject:
   m_Component:
   - component: {fileID: 645274670}
   - component: {fileID: 645274669}
+  - component: {fileID: 645274671}
   m_Layer: 0
   m_Name: UImanager
   m_TagString: Untagged
@@ -1380,6 +1381,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &645274671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645274668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 800c9a7be2d85104f8cdcd540b7b3b1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerHealth: {fileID: 1796330601}
+  lowThreshold: 0.4
+  criticalThreshold: 0.25
 --- !u!1001 &653604836
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2173,6 +2189,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: f174ecdb976e0254182511fcdafab3fa, type: 3}
       propertyPath: m_Name
       value: Male5 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f174ecdb976e0254182511fcdafab3fa, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 1115989316951589359, guid: f174ecdb976e0254182511fcdafab3fa, type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -5386,6 +5406,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7567736295711972796, guid: 43e079c4327172049bb78fa3595103a0, type: 3}
   m_PrefabInstance: {fileID: 1796330599}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1796330601 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4553621335918302894, guid: 43e079c4327172049bb78fa3595103a0, type: 3}
+  m_PrefabInstance: {fileID: 1796330599}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796330600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4684f901ada3c9a429aa703a818ab7f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1813446972
 GameObject:
   m_ObjectHideFlags: 0
@@ -6000,6 +6031,7 @@ MonoBehaviour:
   attackRange: 5.5
   attackDamage: 10
   attackCooldown: 2
+  targetMoveThreshold: 0.5
 --- !u!136 &2113889260
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -6037,7 +6069,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 25
   maxHealth: 100
-  timeToSelfDestruct: 3
 --- !u!1 &2127773820
 GameObject:
   m_ObjectHideFlags: 0
@@ -6924,7 +6955,7 @@ GameObject:
   - component: {fileID: 1325840817}
   m_Layer: 0
   m_Name: FlyingMonster
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
