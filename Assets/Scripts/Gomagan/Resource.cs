@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
+using UnityEngine.Events;
 
 public class Resource : MonoBehaviour
 {
@@ -33,26 +34,18 @@ public class Resource : MonoBehaviour
 
         if (added)
         {
-            print(nam + "Added");
-            ResourceManager.Instance.currentResourceCount--;
             ReleaseResource();
-        }
-        else
-        {
-            print("Max" + nam + " Reached");
         }
     }
 
     public void Use()
     {
+        if (released) return;
+        
         bool used = ResourceManager.Instance.UseResource(nam);
         if (used)
         {
-            print(nam + "Used");
-        }
-        else
-        {
-            print("No " + nam +" Left");
+            ResourceManager.Instance.currentResourceCount--;
         }
     }
 
@@ -69,14 +62,14 @@ public class Resource : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        if (released) return;
-
-        currentTime += Time.deltaTime;
-        if (currentTime > 0.5f)
-        {
-            Add();
-        }
-    }
+    // private void Update()
+    // {
+    //     if (released) return;
+    //
+    //     currentTime += Time.deltaTime;
+    //     if (currentTime > 0.5f)
+    //     {
+    //         //Add();
+    //     }
+    // }
 }

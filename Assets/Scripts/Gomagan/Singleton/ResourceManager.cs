@@ -1,7 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Chapter.Singleton;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.Events;
 
 public class ResourceManager : Singleton<ResourceManager>
 {
@@ -15,8 +18,18 @@ public class ResourceManager : Singleton<ResourceManager>
     
     public int currentResourceCount = 0;
 
+    public static event Action OnResourceCollected;
+
+    // public UnityEvent collectedResource;
+    //
+    // private void Start()
+    // {
+    //     collectedResource = new UnityEvent();
+    // }
+
     public bool AddResource(string resource)
     {
+        OnResourceCollected?.Invoke();
         switch (resource)
         {
             case "Bullet":
@@ -26,7 +39,7 @@ public class ResourceManager : Singleton<ResourceManager>
                     return false;
                 }
                 bullets++;
-                print("Added 1 Bullet");
+                //print("Added 1 Bullet");
                 return true;
             case "Grenade":
                 if (grenades >= MAXGRENADES)
@@ -35,7 +48,7 @@ public class ResourceManager : Singleton<ResourceManager>
                     return false;
                 }
                 grenades++;
-                print("Added 1 Grenade");
+                //print("Added 1 Grenade");
                 return true;
             case "MedPack":
                 if (medPacks >= MAXMEDPACKS)
@@ -44,7 +57,7 @@ public class ResourceManager : Singleton<ResourceManager>
                     return false;
                 }
                 medPacks++;
-                print("Added 1 MedPack");
+                //print("Added 1 MedPack");
                 return true;
         }
     

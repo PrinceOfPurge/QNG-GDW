@@ -2,21 +2,80 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using ResourcePool = UnityEngine.Pool.ObjectPool<Resource>;
 
 public class ResourceSpawner : MonoBehaviour
 {
-    [SerializeField] private GameObject bulletPrefab;
-    [SerializeField] private GameObject grenadePrefab;
-    [SerializeField] private GameObject medpackPrefab;
+    [SerializeField] private Resource bulletPrefab;
+    [SerializeField] private Resource grenadePrefab;
+    [SerializeField] private Resource medpackPrefab;
+
+    private int poolCapacity = 500;
+    private int maxPoolSize = 2000;
 
     private int MAXRESOURCE = 999999999;
-    private float MAXTIMER = 0.5f;
+    private float MAXTIMER = 2f;
     
     private float timer = 0;
 
+    private ResourcePool bulletPool;
+    private ResourcePool grenadePool;
+    private ResourcePool medpackPool;
+
+    private Dictionary<string, ResourcePool> pools;
+    private string[] types = { "Bullet", "Grenade", "MedPack" };
+
+    private void Awake()
+    {
+        bulletPool = new ResourcePool(
+            createFunc: () => CreateResource(bulletPrefab, bulletPool),
+            actionOnGet: null,
+            actionOnRelease: r => r.gameObject.SetActive(false),
+            actionOnDestroy: r => Destroy(r.gameObject),
+            collectionCheck: false,
+            defaultCapacity: poolCapacity,
+            maxSize: maxPoolSize
+        );
+
+        grenadePool = new ResourcePool(
+            createFunc: () => CreateResource(grenadePrefab, grenadePool),
+            actionOnGet: null,
+            actionOnRelease: r => r.gameObject.SetActive(false),
+            actionOnDestroy: r => Destroy(r.gameObject),
+            collectionCheck: false,
+            defaultCapacity: poolCapacity,
+            maxSize: maxPoolSize
+        );
+
+        medpackPool = new ResourcePool(
+            createFunc: () => CreateResource(medpackPrefab, medpackPool),
+            actionOnGet: null,
+            actionOnRelease: r => r.gameObject.SetActive(false),
+            actionOnDestroy: r => Destroy(r.gameObject),
+            collectionCheck: false,
+            defaultCapacity: poolCapacity,
+            maxSize: maxPoolSize
+        );
+
+        pools = new Dictionary<string, ResourcePool>
+        {
+            { "Bullet", bulletPool },
+            { "Grenade", grenadePool },
+            { "MedPack", medpackPool }
+        };
+    }
+    
+    private Resource CreateResource(Resource prefab, ResourcePool pool)
+    {
+        Resource newResource = Instantiate(prefab);
+        newResource.gameObject.SetActive(false);
+        newResource.SetPool(pool);
+        return newResource;
+    }
+
     private void Start()
     {
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < 5; i++)
         {
             SpawnRandomResource();
         }
@@ -30,7 +89,7 @@ public class ResourceSpawner : MonoBehaviour
         if (timer >= MAXTIMER)
         {
             timer = 0;
-            for (int i = 0; i < 500; i++)
+            for (int i = 0; i < 5; i++)
             {
                 SpawnRandomResource();
             }
@@ -39,36 +98,12 @@ public class ResourceSpawner : MonoBehaviour
     
     private void SpawnRandomResource()
     {
-        string[] types = { "Bullet", "Grenade", "MedPack" };
         int randomIndex = UnityEngine.Random.Range(0, types.Length);
         string chosenType = types[randomIndex];
 
-        GameObject spawnedResource = Instantiate(GetResourcePrefab(chosenType), Vector3.zero, Quaternion.identity);
-        var resourceComponent = spawnedResource.GetComponent<Resource>();
-        resourceComponent.Init();
+        Resource spawnedResource = pools[chosenType].Get();
+        spawnedResource.gameObject.SetActive(true);
+        spawnedResource.Init();
         ResourceManager.Instance.currentResourceCount++;
-    }
-    
-    private GameObject GetResourcePrefab(string resourceType)
-    {
-        GameObject resourceToSpawn;
-
-        switch (resourceType)
-        {
-            case "Bullet":
-                resourceToSpawn = bulletPrefab;
-                break;
-            case "Grenade":
-                resourceToSpawn = grenadePrefab;
-                break;
-            case "MedPack":
-                resourceToSpawn = medpackPrefab;
-                break;
-            default:
-                resourceToSpawn = bulletPrefab;
-                break;
-        }
-
-        return resourceToSpawn;
     }
 }
