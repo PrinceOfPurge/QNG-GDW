@@ -116,6 +116,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 25
+  maxHealth: 100
 --- !u!136 &1776701440279368183
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -151,8 +152,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4187a54c45adb6f4d9581b79338234d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  useDirtyFlag: 1
   moveSpeed: 2
   stoppingDistance: 5
   attackRange: 5.5
   attackDamage: 10
   attackCooldown: 2
+  targetMoveThreshold: 0.5

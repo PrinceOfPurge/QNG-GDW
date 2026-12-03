@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour
 {
+    [Header("Mode")]
+    [SerializeField] private bool useDirtyFlag = true;
+
     [Header("Movement Settings")]
     [SerializeField] private float moveSpeed = 2f;
     [SerializeField] private float stoppingDistance = 1.5f;
@@ -17,38 +20,55 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float targetMoveThreshold = 0.5f;
 
     private Transform target;
+    private Collider targetCollider;
     private GameObject player;
     private IDamageable _playerDamageable;
+
+    // attack timing
     private float nextAttackTime;
+
+    // dirty flag
     private bool _isDirty = true;
     private Vector3 _lastTargetPosition;
     private Vector3 _movedDirection;
     private Quaternion _lookRotation;
+
+    // distance threshold
     private float _threshold;
     private float _attackRanges;
     private float _stoppingDistances;
 
+    private void Awake()
+    {
+        // calculate distances to avoid recalculating every update
+        _threshold = targetMoveThreshold * targetMoveThreshold;
+        _attackRanges = attackRange * attackRange;
+        _stoppingDistances = stoppingDistance * stoppingDistance;
+    }
+
     private void Start()
     {
-        target = GameObject.FindGameObjectWithTag("Truck").transform;
+        GameObject truckObj = GameObject.FindGameObjectWithTag("Truck");
         player = GameObject.FindGameObjectWithTag("Player");
 
-        if (target != null)
+        if (truckObj != null)
         {
+            target = truckObj.transform;
+            targetCollider = truckObj.GetComponentInChildren<Collider>();
             _lastTargetPosition = target.position;
             SetDirty();
         }
+        else
+        {
+            Debug.LogError("Truck tag not found");
+        }
+
         if (player != null)
         {
             // get component once instead of calling it every attack
             _playerDamageable = player.GetComponent<IDamageable>();
-
         }
-        if (target == null)
-        {
-            Debug.LogError("Truck tag not found");
-        }
-        if (player == null)
+        else
         {
             Debug.Log("Player not found");
         }
@@ -57,39 +77,66 @@ public class EnemyMovement : MonoBehaviour
     private void Update()
     {
         if (target == null)
-            return;
-        if((target.position - _lastTargetPosition).sqrMagnitude > _threshold)
         {
-            _lastTargetPosition = target.position;
-            SetDirty();
+            return;
         }
 
-        float distance = (target.position - transform.position).sqrMagnitude;
+        // Measure to the exterior surface of the truck's collider so enemies don't walk inside
+        Vector3 targetPoint = targetCollider != null
+            ? targetCollider.ClosestPoint(transform.position)
+            : target.position;
 
-        if (distance <= attackRange)
+        if (useDirtyFlag)
         {
-            Attack();
+            // shows optimization
+            if ((target.position - _lastTargetPosition).sqrMagnitude > _threshold)
+            {
+                _lastTargetPosition = target.position;
+                SetDirty();
+            }
+
+            float sqrDistance = (targetPoint - transform.position).sqrMagnitude;
+            if (sqrDistance <= _attackRanges)
+            {
+                Attack();
+            }
+            else
+            {
+                MoveTowardsTarget(sqrDistance, targetPoint);
+            }
         }
         else
         {
-            MoveTowardsTarget(distance);
+            // shows unoptimization
+            float distance = Vector3.Distance(transform.position, targetPoint);
+            if (distance <= attackRange)
+            {
+                AttackNoOptimize();
+            }
+            else
+            {
+                MoveTowardsTargetNoOptimize(distance, targetPoint);
+            }
         }
     }
-    
 
-    private void MoveTowardsTarget(float distance)
+    private void MoveTowardsTarget(float sqrDistance, Vector3 targetPoint)
     {
-        if (distance <= stoppingDistance)
+        if (sqrDistance <= _stoppingDistances)
             return;
+
         if (_isDirty)
         {
-            Vector3 direction = (_lastTargetPosition - transform.position).normalized;
+            Vector3 direction = (targetPoint - transform.position).normalized;
             direction.y = 0f;
-            _movedDirection = direction;
-            _lookRotation = Quaternion.LookRotation(_movedDirection);
+            if (direction.sqrMagnitude > 0.001f)
+            {
+                _movedDirection = direction;
+                _lookRotation = Quaternion.LookRotation(_movedDirection);
+            }
+            _isDirty = false;
         }
-        _isDirty = false;
-        //FaceTarget();
+
         transform.position += _movedDirection * (moveSpeed * Time.deltaTime);
         transform.rotation = _lookRotation;
     }
@@ -98,40 +145,59 @@ public class EnemyMovement : MonoBehaviour
     {
         if (_isDirty)
         {
-            Vector3 lookpos = new Vector3(target.position.x, transform.position.y, transform.position.z);
+            Vector3 lookpos = new Vector3(target.position.x, transform.position.y, target.position.z);
             transform.LookAt(lookpos);
             _isDirty = false;
         }
-        //FaceTarget();
 
         if (Time.time < nextAttackTime)
             return;
 
         nextAttackTime = Time.time + attackCooldown;
 
-        //Debug.Log(gameObject.name + ". Damage delt: " + attackDamage);
-        player.GetComponent<IDamageable>().TakeDamage(attackDamage);
+        if (_playerDamageable != null)
+        {
+            _playerDamageable.TakeDamage(attackDamage);
+        }
+    }
+
+    private void MoveTowardsTargetNoOptimize(float distance, Vector3 targetPoint)
+    {
+        if (distance <= stoppingDistance)
+        {
+            return;
+        }
+
+        Vector3 direction = (targetPoint - transform.position).normalized;
+        direction.y = 0f;
+        transform.position += direction * (moveSpeed * Time.deltaTime);
+        FaceTarget();
+    }
+
+    private void AttackNoOptimize()
+    {
+        FaceTarget();
+        if (Time.time < nextAttackTime)
+        {
+            return;
+        }
+
+        nextAttackTime = Time.time + attackCooldown;
+        player.GetComponent<IDamageable>()?.TakeDamage(attackDamage);
     }
 
     private void FaceTarget()
     {
         transform.LookAt(new Vector3(target.position.x, transform.position.y, target.position.z));
     }
-    // dirty flag 
-    private void Awake()
-    {
-        // calculate distances to avoid recalculating every update
-        _threshold = targetMoveThreshold * targetMoveThreshold;
-        _attackRanges = attackRange * attackRange;
-        _stoppingDistances = stoppingDistance * stoppingDistance;
-    }
+
     private void OnEnable()
     {
         SetDirty();
     }
+
     private void SetDirty()
     {
         _isDirty = true;
     }
-
 }

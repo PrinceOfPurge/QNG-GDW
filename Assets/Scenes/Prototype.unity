@@ -693,7 +693,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 492899079105345447, guid: a43e65d879646c44fb62e8ac414ec856, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 510934033}
   m_SourcePrefab: {fileID: 100100000, guid: a43e65d879646c44fb62e8ac414ec856, type: 3}
 --- !u!1 &328879146
 GameObject:
@@ -1175,6 +1178,32 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 502915701}
   m_Mesh: {fileID: -8634060567236447461, guid: f840ce4de79839f4caf0b8f366a37f20, type: 3}
+--- !u!1 &510934031 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 492899079105345447, guid: a43e65d879646c44fb62e8ac414ec856, type: 3}
+  m_PrefabInstance: {fileID: 311165555}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &510934033
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 510934031}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.863353, y: 3.190558, z: 8.288591}
+  m_Center: {x: -0.01991287, y: 0.019913765, z: 0.17923059}
 --- !u!1001 &526901448
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1325,6 +1354,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4187a54c45adb6f4d9581b79338234d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  useDirtyFlag: 1
   moveSpeed: 2
   stoppingDistance: 5
   attackRange: 5.5
@@ -2144,7 +2174,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f174ecdb976e0254182511fcdafab3fa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -14.89
+      value: -22.53
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f174ecdb976e0254182511fcdafab3fa, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2812,7 +2842,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f174ecdb976e0254182511fcdafab3fa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -12.58
+      value: -20.36
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f174ecdb976e0254182511fcdafab3fa, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3784,11 +3814,11 @@ MonoBehaviour:
   defaultSfx: 1
   rainfall:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 983187370
+      Data2: 1253261359
+      Data3: 1815935622
+      Data4: 138602451
+    Path: event:/Ambience/Rainfall
 --- !u!1 &1372598020
 GameObject:
   m_ObjectHideFlags: 0
@@ -6026,8 +6056,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4187a54c45adb6f4d9581b79338234d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  useDirtyFlag: 1
   moveSpeed: 2
-  stoppingDistance: 5
+  stoppingDistance: 4
   attackRange: 5.5
   attackDamage: 10
   attackCooldown: 2
@@ -6959,7 +6990,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &931395735622933026
 Transform:
   m_ObjectHideFlags: 0
@@ -19503,8 +19534,8 @@ SceneRoots:
   - {fileID: 1372598021}
   - {fileID: 1039934002}
   - {fileID: 898996138}
-  - {fileID: 543450651605846629}
   - {fileID: 543450653422031905}
+  - {fileID: 543450651605846629}
   - {fileID: 662144323654037242}
   - {fileID: 717346317}
   - {fileID: 1339930570}

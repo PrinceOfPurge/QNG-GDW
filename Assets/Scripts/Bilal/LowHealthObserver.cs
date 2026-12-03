@@ -24,10 +24,12 @@ public class LowHealthObserver : MonoBehaviour
         _low = new LowHealthState();
         _critical = new CriticalHealthState();
         _dead = new DeadHealthState();
+        // initialized
         _context = new HealthStateContext(_healthy);
     }
     private void OnEnable()
     {
+        // subscribed
        if (playerHealth != null)
         {
             playerHealth.OnHealthChanged += HandleHealthChanged;
@@ -35,6 +37,7 @@ public class LowHealthObserver : MonoBehaviour
     }
     private void OnDisable()
     {
+        // unsubscribed
         if (playerHealth != null)
         {
             playerHealth.OnHealthChanged -= HandleHealthChanged;
@@ -72,3 +75,4 @@ public class LowHealthObserver : MonoBehaviour
     }
 
 }
+// 
