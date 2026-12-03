@@ -5,9 +5,9 @@ using UnityEngine;
 
 public class ResourceManager : Singleton<ResourceManager>
 {
-    private const int MAXBULLETS = 6;
-    private const int MAXGRENADES = 5;
-    private const int MAXMEDPACKS = 3;
+    private const int MAXBULLETS = 999999999;
+    private const int MAXGRENADES = 999999999;
+    private const int MAXMEDPACKS = 999999999;
 
     private int bullets = 6;
     private int grenades = 1;

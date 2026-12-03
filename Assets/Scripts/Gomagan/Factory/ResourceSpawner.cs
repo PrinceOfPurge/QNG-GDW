@@ -9,14 +9,14 @@ public class ResourceSpawner : MonoBehaviour
     [SerializeField] private GameObject grenadePrefab;
     [SerializeField] private GameObject medpackPrefab;
 
-    private int MAXRESOURCE = 5;
-    private int MAXTIMER = 1;
+    private int MAXRESOURCE = 999999999;
+    private float MAXTIMER = 0.5f;
     
     private float timer = 0;
 
     private void Start()
     {
-        for (int i = 0; i < MAXRESOURCE; i++)
+        for (int i = 0; i < 10; i++)
         {
             SpawnRandomResource();
         }
@@ -30,7 +30,10 @@ public class ResourceSpawner : MonoBehaviour
         if (timer >= MAXTIMER)
         {
             timer = 0;
-            SpawnRandomResource();
+            for (int i = 0; i < 500; i++)
+            {
+                SpawnRandomResource();
+            }
         }
     }
     
