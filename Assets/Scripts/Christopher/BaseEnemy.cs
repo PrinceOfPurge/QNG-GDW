@@ -39,8 +39,16 @@ public abstract class BaseEnemy : MonoBehaviour
         if (health <= 0.0f)
             ReturnToPool();
     }
-    
 
+    public void setActivate()
+    {
+        gameObject.SetActive(true);
 
+    }
+
+    public void setDeactivate()
+    {
+        gameObject.SetActive(false);
+    }
 
 }

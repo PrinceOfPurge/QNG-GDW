@@ -10,8 +10,8 @@ public class EnemyWaveManager : Singleton<EnemyWaveManager>
 
     public GameObject player; 
 
-    public GameObject EnemyPrefab;
-    public int poolSize = 100;
+    public List<GameObject> EnemySpawnerPrefab;
+    public int poolSize = 50;
     private Queue<GameObject> pool = new Queue<GameObject>();
 
 
@@ -23,9 +23,9 @@ public class EnemyWaveManager : Singleton<EnemyWaveManager>
 
         for (int i = 0; i < poolSize; i++)
         {
-            GameObject enemy = Instantiate(EnemyPrefab);
-            enemy.SetActive(false);  
-            pool.Enqueue(enemy);      // Add to queue
+            BaseEnemy enemy  = EnemySpawnerPrefab[0].GetComponent<IEnemySpawner>().SpawnEnemy();
+            enemy.setDeactivate();          
+            pool.Enqueue(enemy.gameObject);      // Add to queue
         }
     }
 
@@ -57,7 +57,7 @@ public class EnemyWaveManager : Singleton<EnemyWaveManager>
         }
         else
         {
-            return Instantiate(EnemyPrefab);
+            return EnemySpawnerPrefab[0].GetComponent<IEnemySpawner>().SpawnEnemy().gameObject;
         }
     }
     public void ReturnEnemy(GameObject enemy)

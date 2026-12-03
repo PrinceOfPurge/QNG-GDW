@@ -2,14 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LargeZombieSpawner : EnemySpawner
+public class LargeZombieSpawner : MonoBehaviour, IEnemySpawner
 {
 
     [SerializeField]
     GameObject LargeZombie;
 
 
-    public override BaseEnemy SpawnEnemy()
+    public BaseEnemy SpawnEnemy()
     {
         GameObject zom = Instantiate(LargeZombie, transform);
         return zom.GetComponent<BaseEnemy>();
