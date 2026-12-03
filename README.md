@@ -6,7 +6,11 @@ Christopher Shin (100974007):
 
 
   Object Pooling:
-    
+
+  <img width="595" height="726" alt="image" src="https://github.com/user-attachments/assets/1e637ee2-944f-410e-90a1-bbe94fd120b7" />
+
+  I did object pooling for the spawning of enemies so the game doesn't have to do as much instantiation and garbage collection as before. This is a direct improvement to the enemy spawn manager, which was the singleton before. The way I implemented it was to have an enemy prefab and a queue. In Start, I instantiate a bunch of enemies up to a maximum and enqueue them. I also have a get method to retrieve enemies from the queue. Then, in Update, I run a timer that periodically uses that method to act like a spawner. 
+      
   
   Observer:
 
