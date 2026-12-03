@@ -24,7 +24,10 @@ Christopher Shin (100974007):
 Additional Sources:
 
 https://www.youtube.com/watch?v=NY_fzd8g5MU
-  
+Health Observer:
+<img width="635" height="524" alt="image" src="https://github.com/user-attachments/assets/152b6bd4-dfc1-4a6e-a007-99dde9a3852d" />
+For the observer I wanted to create a health warning as in the game there's no feedback for losing health. So there's an observer for the players health and player health states. When a certain state is reached the script will give a message warning that the player's health is low. OnHealthChange subscribes to player health rather then constantly checking in update. and also unsubscribes if the player dies or if the scene is changed. I set up four different concrete health states that the Interface uses. Since the states are instantiated during awake they can be reused. Also during awake the context for health is established. when the player takes damage it invokes OnHealthChange. UpdateHealth updates the State. ChooseState looks at the fraction of health and once health drops to the low threshold returns low. Which then transition the State. 
+
 
 
 
