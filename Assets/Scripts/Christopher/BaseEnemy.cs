@@ -9,8 +9,6 @@ public abstract class BaseEnemy : MonoBehaviour
 
     [SerializeField]
     private float maxHealth = 100.0f;
-    [SerializeField]
-    private float timeToSelfDestruct = 3.0f;
 
     void Start()
     {
@@ -23,12 +21,7 @@ public abstract class BaseEnemy : MonoBehaviour
     }
     private void OnDisable()
     {
-        ResetDrone();
-    }
-    IEnumerator SelfDestruct()
-    {
-        yield return new WaitForSeconds(timeToSelfDestruct);
-        TakeDamage(maxHealth);
+        ResetEnemy();
     }
 
     // return an available instance in the pool
@@ -36,7 +29,7 @@ public abstract class BaseEnemy : MonoBehaviour
     {
         EnemyWaveManager.Instance.ReturnEnemy(this.gameObject);
     }
-    private void ResetDrone()
+    private void ResetEnemy()
     {
         health = maxHealth;
     }

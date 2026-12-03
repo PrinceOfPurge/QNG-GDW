@@ -14,6 +14,7 @@ public class PlayerHealth : Subject, IDamageable
     {
         health = MaxHealth;
     }
+
     public event System.Action<float, float> OnHealthChanged;
 
     public void TakeDamage(float damage)
