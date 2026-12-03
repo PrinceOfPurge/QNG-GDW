@@ -24,12 +24,24 @@ Christopher Shin (100974007):
 Additional Sources:
 
 https://www.youtube.com/watch?v=NY_fzd8g5MU
+
+# Bilal Rehman 100921929
+
 Health Observer:
+
 <img width="635" height="524" alt="image" src="https://github.com/user-attachments/assets/152b6bd4-dfc1-4a6e-a007-99dde9a3852d" />
+
 For the observer I wanted to create a health warning as in the game there's no feedback for losing health. So there's an observer for the players health and player health states. When a certain state is reached the script will give a message warning that the player's health is low. OnHealthChange subscribes to player health rather then constantly checking in update. and also unsubscribes if the player dies or if the scene is changed. I set up four different concrete health states that the Interface uses. Since the states are instantiated during awake they can be reused. Also during awake the context for health is established. when the player takes damage it invokes OnHealthChange. UpdateHealth updates the State. ChooseState looks at the fraction of health and once health drops to the low threshold returns low. Which then transition the State. 
 
+Optimization using dirty flag:
 
+<img width="476" height="370" alt="image" src="https://github.com/user-attachments/assets/10a2bc27-29c1-41be-99cb-d514e5dcc689" />
 
+One thing that caught my eye was that the enemy tracking movement was updating needlessly because the player is stationary. So to optimize this I have decided to use a dirty flag. A dirty flag works great because the player isn't moving so the flag is set to dirty but if the player moves later on in future development then the dirty flag can account for that as well. It also helps optimization if they are a lot of enemies in the later rounds as it saves cpu usage for other things rather then math. lastTargetPosition remains the same and is only changed when the player is out of the movement threshold. There is a movement threshold because the player switches seats so I want the monsters to attack the side the player is on. only when the player switches seats is when the enemy movement target is recalculated saving cpu processing. The vector normalization and rotation is only calculated when the flag is dirty. When the player is not moving the enemy uses the last calculated target area and doesn't recalculate until the player changes seats.
+
+# AI disclousure:
+# Bilal Rehman: 
+AI was used for the ideation for what to optimize. The game is pretty simple so I was not sure what to optimize. AI was also used for this error where the enemy wasn't taking damage and was phasing through the truck. I wasn't sure why the enemy wasn't taking any damage. Lastly I used AI to help me show the difference between enemy movement with dirty flag and without as I forgot to record the performance before making edits. 
 
 ## About the Game:
 Awakened is a monster shooter where the player is stuck in a car. The storyline will start with Sheriff going to investigate a missing persons report when they hear some breaking news on their radio. This broadcast will be about how monsters have taken over their town and to hide and take shelter. Hearing that the protagonist crashes into a barricade. The player has a basic pistol and has limited ammo to start. The player must open the door to get a better view and shoot the zombies. The added layer of difficulty is that the player can only look in one direction, left or right. Switching between sides has a short delay. 
