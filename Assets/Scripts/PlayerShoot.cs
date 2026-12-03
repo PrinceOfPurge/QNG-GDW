@@ -22,7 +22,7 @@ public class PlayerShoot : Subject
     [SerializeField] private int currentAmmo = 6;
     [SerializeField] private int magSize = 6;
     [SerializeField] private int currentMagAmmo = 6;
-    [SerializeField] private TextMeshProUGUI ammoText;
+
 
     private PlayerControls controls;
     private float nextTimeToFire;
@@ -38,6 +38,7 @@ public class PlayerShoot : Subject
     {
         LockCursor();
         _inputInvoker = new InputInvoker();
+        NotifyObserver(PlayerEvents.shoot, currentMagAmmo, magSize);
     }
 
     private void OnEnable()
@@ -65,18 +66,15 @@ public class PlayerShoot : Subject
             {
                 Command shoot = new ShootCommand(_playershoot);
                 _inputInvoker.AddCommand(shoot);
+                NotifyObserver(PlayerEvents.shoot, currentMagAmmo, magSize);
+                
             }
 
             if (controls.Player.Reload.WasPressedThisFrame())
             {
                 Reload();
+                NotifyObserver(PlayerEvents.shoot, currentMagAmmo, magSize);
             }
-        }
-
-        // 3. UI Updates
-        if (ammoText != null)
-        {
-            ammoText.text = currentMagAmmo.ToString();
         }
     }
 
