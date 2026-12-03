@@ -10,11 +10,7 @@ public class ResourceObserver : MonoBehaviour
     [SerializeField] private TextMeshProUGUI collected;
 
     private int currentCollected = 0;
-    
-    private void Awake()
-    {
-        print("AWOKEN");
-    }
+    private bool achievementRecieved = false;
 
     private void Start()
     {
@@ -33,8 +29,18 @@ public class ResourceObserver : MonoBehaviour
     
     private void AddToResource()
     {
-        if (currentCollected >= 10) return;
-        currentCollected++;
-        collected.text = currentCollected.ToString() + "/10";
+        if (achievementRecieved) return;
+        if (currentCollected <= 9)
+        {
+            currentCollected++;
+            collected.text = currentCollected.ToString() + "/10";
+
+            if (currentCollected >= 10)
+            {
+                print("Achievement Unlocked: Collect 10 resources!");
+                achievementRecieved = true;
+            }
+        }
+        
     }
 }

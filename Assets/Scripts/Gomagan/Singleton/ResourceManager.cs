@@ -20,13 +20,6 @@ public class ResourceManager : Singleton<ResourceManager>
 
     public static event Action OnResourceCollected;
 
-    // public UnityEvent collectedResource;
-    //
-    // private void Start()
-    // {
-    //     collectedResource = new UnityEvent();
-    // }
-
     public bool AddResource(string resource)
     {
         OnResourceCollected?.Invoke();

@@ -10,7 +10,7 @@ public class ResourceSpawner : MonoBehaviour
     [SerializeField] private Resource grenadePrefab;
     [SerializeField] private Resource medpackPrefab;
 
-    private int poolCapacity = 500;
+    private int defaultpoolCapacity = 500;
     private int maxPoolSize = 2000;
 
     private int MAXRESOURCE = 999999999;
@@ -33,7 +33,7 @@ public class ResourceSpawner : MonoBehaviour
             actionOnRelease: r => r.gameObject.SetActive(false),
             actionOnDestroy: r => Destroy(r.gameObject),
             collectionCheck: false,
-            defaultCapacity: poolCapacity,
+            defaultCapacity: defaultpoolCapacity,
             maxSize: maxPoolSize
         );
 
@@ -43,7 +43,7 @@ public class ResourceSpawner : MonoBehaviour
             actionOnRelease: r => r.gameObject.SetActive(false),
             actionOnDestroy: r => Destroy(r.gameObject),
             collectionCheck: false,
-            defaultCapacity: poolCapacity,
+            defaultCapacity: defaultpoolCapacity,
             maxSize: maxPoolSize
         );
 
@@ -53,7 +53,7 @@ public class ResourceSpawner : MonoBehaviour
             actionOnRelease: r => r.gameObject.SetActive(false),
             actionOnDestroy: r => Destroy(r.gameObject),
             collectionCheck: false,
-            defaultCapacity: poolCapacity,
+            defaultCapacity: defaultpoolCapacity,
             maxSize: maxPoolSize
         );
 
