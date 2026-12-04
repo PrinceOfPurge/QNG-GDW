@@ -45,6 +45,26 @@ Optimization using dirty flag:
 
 One thing that caught my eye was that the enemy tracking movement was updating needlessly because the player is stationary. So to optimize this I have decided to use a dirty flag. A dirty flag works great because the player isn't moving so the flag is set to dirty but if the player moves later on in future development then the dirty flag can account for that as well. It also helps optimization if they are a lot of enemies in the later rounds as it saves cpu usage for other things rather then math. lastTargetPosition remains the same and is only changed when the player is out of the movement threshold. There is a movement threshold because the player switches seats so I want the monsters to attack the side the player is on. only when the player switches seats is when the enemy movement target is recalculated saving cpu processing. The vector normalization and rotation is only calculated when the flag is dirty. When the player is not moving the enemy uses the last calculated target area and doesn't recalculate until the player changes seats.
 
+## Gomagan Prabagar 100944940
+Improvements from the last assignment:
+- Added object pooling to the spawning resources.
+- Added a barebones achievement system and used the observe pattern. 
+
+Observer Pattern
+<img width="858" height="1087" alt="image" src="https://github.com/user-attachments/assets/1be9f775-c1df-442c-adb5-4a69967f5b14" />
+<img width="577" height="508" alt="image" src="https://github.com/user-attachments/assets/f3abccf7-e947-4259-a1a1-00ce06203e1b" />
+<img width="814" height="1153" alt="image" src="https://github.com/user-attachments/assets/d8cecfed-5c84-45e7-bdee-13bfe4551e8c" />
+
+
+The ResourceManager singleton has a public AddResource method which is called when the player clicks on a resource to collect it. 
+
+The singleton has an action called OnResourceCollected which it invokes when the AddResource method is called. 
+
+ResourceObserver listens to this action and if it gets invoked, it adds 1 to the currentResourceCount variable, and if that reaches 10, it prints a statement telling the player they unlocked an achievement. It then makes the achievementRecieved variable true so that it doesn't run anymore. 
+
+
+
+
 ## AI disclousure:
 ## Bilal Rehman: 
 AI was used for the ideation for what to optimize. The game is pretty simple so I was not sure what to optimize. AI was also used for this error where the enemy wasn't taking damage and was phasing through the truck. I wasn't sure why the enemy wasn't taking any damage. Lastly I used AI to help me show the difference between enemy movement with dirty flag and without as I forgot to record the performance before making edits. 
