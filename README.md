@@ -55,7 +55,9 @@ Improvements from the last assignment:
 Observer Pattern:
 
 <img width="350" height="443" alt="image" src="https://github.com/user-attachments/assets/1be9f775-c1df-442c-adb5-4a69967f5b14" />
+
 <img width="350" height="308" alt="image" src="https://github.com/user-attachments/assets/f3abccf7-e947-4259-a1a1-00ce06203e1b" />
+
 <img width="350" height="496" alt="image" src="https://github.com/user-attachments/assets/d8cecfed-5c84-45e7-bdee-13bfe4551e8c" />
 
 
