@@ -77,6 +77,11 @@ AI was used for the ideation for what to optimize. The game is pretty simple so 
 <img width="989" height="555" alt="image" src="https://github.com/user-attachments/assets/6d7e0fea-d49e-4073-9f2a-85c5d2a8c49a" />
 
 
+## Gomagan Prabagar:
+- Used Github Copilot to resolve a merge conflict.
+- Used Gemini to study about observer, state, and optimization patterns.
+- Used Gemini to ask about an annoying bug that kept giving errors to unity's resourcepool and it was a one line change.
+
 ##Course Project Check in
 
 
