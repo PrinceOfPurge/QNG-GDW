@@ -4,7 +4,13 @@ Christopher Shin (100974007):
 
   Game Design Pattern improvements from the previous assignment:
 
+<img width="591" height="291" alt="image" src="https://github.com/user-attachments/assets/12209504-bcba-45e0-8b7d-d8b3bbbe0f86" />
 
+<img width="569" height="336" alt="image" src="https://github.com/user-attachments/assets/4f468fdc-2cca-41e1-9347-4f7e3504ef59" />
+  
+  I made the factory pattern more decoupled by using Interfaces. I also used Interfaces because the spawning logic was going to be the same for all zombies. I also improved the Singleton EnemyWavesSpawner to use object pooling for better optimization.
+
+  
   Object Pooling:
 
   <img width="595" height="726" alt="image" src="https://github.com/user-attachments/assets/1e637ee2-944f-410e-90a1-bbe94fd120b7" />
@@ -19,11 +25,11 @@ Christopher Shin (100974007):
   For observers and state, I wanted to do the observers part of the requirement because I could see many things that can benefit from it. One of them is what I implemented, which is a UI or HUD update that changes when an action is done. This is done by creating an interface for Observers that just has the method OnNotify, which would receive notifications from the subject. The subject is an abstract class that holds a List of observers and methods to add observers, remove observers and to notify all observers. I also made it so notifying the observers passes some values to provide more information, which was important for the UI. I also made an enum class that holds player actions, which are passed into the notify observers method; this is to differentiate what the player will do. This benefits the game as it decouples the relationship between the receiver and the senders, so there are fewer errors and dependencies.
 
 
-
-
 Additional Sources:
 
 https://www.youtube.com/watch?v=NY_fzd8g5MU
+
+https://www.geeksforgeeks.org/c-sharp/object-pooling-in-unity/
 
 # Bilal Rehman 100921929
 
@@ -42,6 +48,11 @@ One thing that caught my eye was that the enemy tracking movement was updating n
 # AI disclousure:
 # Bilal Rehman: 
 AI was used for the ideation for what to optimize. The game is pretty simple so I was not sure what to optimize. AI was also used for this error where the enemy wasn't taking damage and was phasing through the truck. I wasn't sure why the enemy wasn't taking any damage. Lastly I used AI to help me show the difference between enemy movement with dirty flag and without as I forgot to record the performance before making edits. 
+
+
+
+##Course Project Check in
+
 
 ## About the Game:
 Awakened is a monster shooter where the player is stuck in a car. The storyline will start with Sheriff going to investigate a missing persons report when they hear some breaking news on their radio. This broadcast will be about how monsters have taken over their town and to hide and take shelter. Hearing that the protagonist crashes into a barricade. The player has a basic pistol and has limited ammo to start. The player must open the door to get a better view and shoot the zombies. The added layer of difficulty is that the player can only look in one direction, left or right. Switching between sides has a short delay. 
