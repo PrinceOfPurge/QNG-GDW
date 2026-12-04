@@ -1,6 +1,6 @@
 ## Final Course Project:
 
-Christopher Shin (100974007):
+Christopher Shin (100974007): 
 
   Game Design Pattern improvements from the previous assignment:
 
@@ -45,10 +45,11 @@ Optimization using dirty flag:
 
 One thing that caught my eye was that the enemy tracking movement was updating needlessly because the player is stationary. So to optimize this I have decided to use a dirty flag. A dirty flag works great because the player isn't moving so the flag is set to dirty but if the player moves later on in future development then the dirty flag can account for that as well. It also helps optimization if they are a lot of enemies in the later rounds as it saves cpu usage for other things rather then math. lastTargetPosition remains the same and is only changed when the player is out of the movement threshold. There is a movement threshold because the player switches seats so I want the monsters to attack the side the player is on. only when the player switches seats is when the enemy movement target is recalculated saving cpu processing. The vector normalization and rotation is only calculated when the flag is dirty. When the player is not moving the enemy uses the last calculated target area and doesn't recalculate until the player changes seats.
 
-# AI disclousure:
-# Bilal Rehman: 
+## AI disclousure:
+## Bilal Rehman: 
 AI was used for the ideation for what to optimize. The game is pretty simple so I was not sure what to optimize. AI was also used for this error where the enemy wasn't taking damage and was phasing through the truck. I wasn't sure why the enemy wasn't taking any damage. Lastly I used AI to help me show the difference between enemy movement with dirty flag and without as I forgot to record the performance before making edits. 
 
+<img width="989" height="555" alt="image" src="https://github.com/user-attachments/assets/6d7e0fea-d49e-4073-9f2a-85c5d2a8c49a" />
 
 
 ##Course Project Check in
