@@ -14,12 +14,15 @@ public class RadioVolumeKnob3D : MonoBehaviour
     [Tooltip("Check this if your local 3D mesh facing rotates backward relative to the camera")]
     [SerializeField] private bool invertDirection = false;
 
+    [Tooltip("LayerMask for the knob collider (set to Everything or your Interactable layer)")]
+    [SerializeField] private LayerMask knobLayerMask = ~0;
+
     [Header("Z-Axis Limits")]
     [Tooltip("Angle offset at 0 Volume")]
-    [SerializeField] private float minZAngle = -360f;
+    [SerializeField] private float minZAngle = -135f;
 
     [Tooltip("Angle offset at 1 (Max) Volume")]
-    [SerializeField] private float maxZAngle = 360f;
+    [SerializeField] private float maxZAngle = 135f;
 
     [Header("Tactile Feel & Inertia")]
     [Tooltip("Inertia speed. Lower values (10-15) feel heavier; higher values (25-30) feel snappier.")]
@@ -42,6 +45,12 @@ public class RadioVolumeKnob3D : MonoBehaviour
     private Vector3 previousMousePos;
     private Vector3 baseLocalEuler;
     private bool isDragging = false;
+    private Collider knobCollider;
+
+    private void Awake()
+    {
+        knobCollider = GetComponent<Collider>();
+    }
 
     private void Start()
     {
@@ -65,68 +74,87 @@ public class RadioVolumeKnob3D : MonoBehaviour
         ApplyZRotation(displayedZAngle);
     }
 
-    private void OnMouseDown()
-    {
-        isDragging = true;
-        previousMousePos = Input.mousePosition;
-        previousMouseAngle = GetMouseAngleOnScreen();
-    }
-
-    private void OnMouseDrag()
-    {
-        if (!isDragging) return;
-
-        if (interactionMode == InteractionType.RadialSpin)
-        {
-            float currentMouseAngle = GetMouseAngleOnScreen();
-
-            // Calculate incremental frame-to-frame delta (eliminates 180-degree wrap jump)
-            float frameDelta = Mathf.DeltaAngle(previousMouseAngle, currentMouseAngle);
-            previousMouseAngle = currentMouseAngle;
-
-            if (invertDirection) frameDelta = -frameDelta;
-
-            targetZAngle = Mathf.Clamp(targetZAngle + frameDelta, minZAngle, maxZAngle);
-        }
-        else // Linear Drag
-        {
-            Vector3 mouseDelta = Input.mousePosition - previousMousePos;
-            previousMousePos = Input.mousePosition;
-
-            float dragAmount = (mouseDelta.x + mouseDelta.y) * linearSensitivity;
-            if (invertDirection) dragAmount = -dragAmount;
-
-            targetZAngle = Mathf.Clamp(targetZAngle + dragAmount, minZAngle, maxZAngle);
-        }
-
-        // Normalize 0.0 to 1.0 volume ratio
-        currentVolume = Mathf.InverseLerp(minZAngle, maxZAngle, targetZAngle);
-
-        if (AudioManager.instance != null)
-        {
-            AudioManager.instance.masterVolume = currentVolume;
-        }
-    }
-
-    private void OnMouseUp()
-    {
-        isDragging = false;
-    }
-
     private void Update()
     {
-        // Smoothly interpolate displayed rotation towards target rotation for physical weight feel
+        if (targetCamera == null)
+        {
+            targetCamera = Camera.main;
+            if (targetCamera == null) return;
+        }
+
+        HandleMouseInput();
+
+        // Use unscaledDeltaTime so smooth rotation still works when Time.timeScale == 0 (Paused)
         if (Mathf.Abs(displayedZAngle - targetZAngle) > 0.001f)
         {
-            displayedZAngle = Mathf.Lerp(displayedZAngle, targetZAngle, Time.deltaTime * smoothingSpeed);
+            displayedZAngle = Mathf.Lerp(displayedZAngle, targetZAngle, Time.unscaledDeltaTime * smoothingSpeed);
             ApplyZRotation(displayedZAngle);
+        }
+    }
+
+    private void HandleMouseInput()
+    {
+        // 1. Check for initial click directly via Raycast (works reliably at Time.timeScale = 0)
+        if (Input.GetMouseButtonDown(0))
+        {
+            Ray ray = targetCamera.ScreenPointToRay(Input.mousePosition);
+            if (Physics.Raycast(ray, out RaycastHit hit, 100f, knobLayerMask, QueryTriggerInteraction.Collide))
+            {
+                if (hit.collider == knobCollider || hit.transform.IsChildOf(transform))
+                {
+                    isDragging = true;
+                    previousMousePos = Input.mousePosition;
+                    previousMouseAngle = GetMouseAngleOnScreen();
+                }
+            }
+        }
+
+        // 2. Process drag while mouse button is held down
+        if (isDragging && Input.GetMouseButton(0))
+        {
+            if (interactionMode == InteractionType.RadialSpin)
+            {
+                float currentMouseAngle = GetMouseAngleOnScreen();
+                float frameDelta = Mathf.DeltaAngle(previousMouseAngle, currentMouseAngle);
+                previousMouseAngle = currentMouseAngle;
+
+                if (invertDirection) frameDelta = -frameDelta;
+
+                targetZAngle = Mathf.Clamp(targetZAngle + frameDelta, minZAngle, maxZAngle);
+            }
+            else // Linear Drag
+            {
+                Vector3 mouseDelta = Input.mousePosition - previousMousePos;
+                previousMousePos = Input.mousePosition;
+
+                float dragAmount = (mouseDelta.x + mouseDelta.y) * linearSensitivity;
+                if (invertDirection) dragAmount = -dragAmount;
+
+                targetZAngle = Mathf.Clamp(targetZAngle + dragAmount, minZAngle, maxZAngle);
+            }
+
+            currentVolume = Mathf.InverseLerp(minZAngle, maxZAngle, targetZAngle);
+
+            if (AudioManager.instance != null)
+            {
+                AudioManager.instance.masterVolume = currentVolume;
+            }
+        }
+
+        // 3. Release drag & save volume setting
+        if (isDragging && Input.GetMouseButtonUp(0))
+        {
+            isDragging = false;
+
+            if (AudioManager.instance != null)
+            {
+                AudioManager.instance.SaveVolumeSettings();
+            }
         }
     }
 
     private float GetMouseAngleOnScreen()
     {
-        if (targetCamera == null) return 0f;
-
         Vector3 knobScreenPos = targetCamera.WorldToScreenPoint(transform.position);
         Vector3 mouseDirection = Input.mousePosition - knobScreenPos;
 
